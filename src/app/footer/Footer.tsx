@@ -27,6 +27,7 @@ export default function Footer() {
             <ul className="space-y-2 ">
               <li><Link href="/">Home</Link></li>
               <li><Link href="/about">About</Link></li>
+              <li><Link href="/underwater">Underwater</Link></li>
               <li><Link href="/resources">Resources</Link></li>
             </ul>
           </div>
