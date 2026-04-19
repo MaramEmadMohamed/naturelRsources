@@ -23,7 +23,7 @@ type MariItem = {
   protection?: string;
   video?: string;
 
-  category?: string; // 🔥 مهم للمفضلة الموحدة
+  category?: string;
 };
 
 type Props = {
@@ -33,37 +33,47 @@ type Props = {
 export default function ResourceCardMari({ item }: Props) {
   const [isFav, setIsFav] = useState(false);
 
-  // ✅ check localStorage
+  // ✅ sync مع localStorage + event
   useEffect(() => {
-    const stored: MariItem[] = JSON.parse(
-      localStorage.getItem("favorites") || "[]"
-    );
+    const checkFav = () => {
+      const stored: MariItem[] = JSON.parse(
+        localStorage.getItem("favorites") || "[]"
+      );
 
-    const exists = stored.some((fav) => fav.id === item.id);
-    setIsFav(exists);
+      const exists = stored.some((fav) => fav.id === item.id);
+      setIsFav(exists);
+    };
+
+    checkFav(); 
+
+    window.addEventListener("favoritesUpdated", checkFav);
+
+    return () => {
+      window.removeEventListener("favoritesUpdated", checkFav);
+    };
   }, [item.id]);
 
-  // ⭐ toggle favorite (same system)
   const toggleFavorite = () => {
     let stored: MariItem[] = JSON.parse(
       localStorage.getItem("favorites") || "[]"
     );
 
-    if (isFav) {
+    const exists = stored.some((fav) => fav.id === item.id);
+
+    if (exists) {
       stored = stored.filter((fav) => fav.id !== item.id);
     } else {
       stored.push({
         ...item,
-        category: item.category || "marine", // 🔥 مهم
+        category: item.category || "marine",
       });
     }
 
     localStorage.setItem("favorites", JSON.stringify(stored));
 
-    // 🔥 sync
     window.dispatchEvent(new Event("favoritesUpdated"));
 
-    setIsFav(!isFav);
+    setIsFav(!exists);
   };
 
   return (
@@ -149,24 +159,6 @@ export default function ResourceCardMari({ item }: Props) {
             <p className="text-sm text-gray-600">
               {item.protection}
             </p>
-          </div>
-        )}
-
-        {/* 🎥 Video */}
-        {item.video && (
-          <div className="mt-4">
-            <h4 className="font-semibold text-sm text-blue-600 mb-2">
-              🎥 Watch Video
-            </h4>
-
-            <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-              <iframe
-                src={item.video}
-                title={item.title}
-                className="w-full h-full"
-                allowFullScreen
-              />
-            </div>
           </div>
         )}
 

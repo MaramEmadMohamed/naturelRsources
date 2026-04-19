@@ -17,7 +17,6 @@ type ResourceItem = {
   image: string;
   category?: "marine" | "natural" | "environment" | "energy";
 
-  // dynamic fields
   types?: string[];
   importance?: string;
   uses?: string;
@@ -35,16 +34,26 @@ type Props = {
 export default function ResourceCard({ item }: Props) {
   const [isFav, setIsFav] = useState(false);
 
-  // ✅ check favorite
   useEffect(() => {
-    const stored: ResourceItem[] = JSON.parse(
-      localStorage.getItem("favorites") || "[]"
-    );
+    const checkFav = () => {
+      const stored: ResourceItem[] = JSON.parse(
+        localStorage.getItem("favorites") || "[]"
+      );
 
-    setIsFav(stored.some((f) => f.id === item.id));
+      setIsFav(stored.some((f) => f.id === item.id));
+    };
+
+   
+    checkFav();
+
+   
+    window.addEventListener("favoritesUpdated", checkFav);
+
+    return () => {
+      window.removeEventListener("favoritesUpdated", checkFav);
+    };
   }, [item.id]);
 
-  // ⭐ toggle favorite (ALL TYPES)
   const toggleFavorite = () => {
     let stored: ResourceItem[] = JSON.parse(
       localStorage.getItem("favorites") || "[]"
@@ -62,9 +71,12 @@ export default function ResourceCard({ item }: Props) {
     }
 
     localStorage.setItem("favorites", JSON.stringify(stored));
+
+   
     window.dispatchEvent(new Event("favoritesUpdated"));
 
-    setIsFav(!isFav);
+   
+    setIsFav(!exists);
   };
 
   return (
@@ -103,8 +115,6 @@ export default function ResourceCard({ item }: Props) {
           {item.description}
         </CardDescription>
 
-        {/* Dynamic fields unified */}
-
         {item.importance && (
           <p className="text-sm text-blue-500">🌊 {item.importance}</p>
         )}
@@ -129,7 +139,6 @@ export default function ResourceCard({ item }: Props) {
           <p className="text-sm text-green-600">🛟 {item.protection}</p>
         )}
 
-        {/* Types */}
         {item.types && (
           <div>
             <h4 className="font-semibold text-sm text-blue-500">
@@ -143,7 +152,6 @@ export default function ResourceCard({ item }: Props) {
           </div>
         )}
 
-        {/* Video (optional) */}
         {item.video && (
           <div className="mt-4">
             <h4 className="font-semibold text-sm text-blue-600 mb-2">

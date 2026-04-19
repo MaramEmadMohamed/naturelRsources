@@ -20,7 +20,7 @@ export default function ExploreTabs() {
       <div className="max-w-7xl mx-auto">
 
         {/* Title */}
-        <h2 className="text-4xl font-bold text-center mb-10 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+        <h2 className="text-4xl font-bold text-center mb-10 text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">
           Explore Knowledge
         </h2>
 
