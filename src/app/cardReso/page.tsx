@@ -1,11 +1,10 @@
 import {
-  Card, 
+  Card,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "-/components/ui/card";
+} from "-/components/ui/card"; 
 import Image from "next/image";
-
 
 type Props = {
   cardInfo: {
@@ -15,26 +14,29 @@ type Props = {
   };
 };
 
-export default function CardImage({cardInfo}:Props) {
+export default function CardImage({ cardInfo }: Props) {
 
-    const { name, description, photo } = cardInfo;
+  if (!cardInfo) return null;
 
-
-
+  const { name, description, photo } = cardInfo;
 
   return (
-    <Card className="relative mx-auto w-full max-w-sm pt-0 transition-all duration-300 ease-in-out hover:-translate-y-2 hover:scale-105 hover:shadow-xl">
-      <div className="absolute inset-0 z-30 aspect-video" />
-      <Image
-        src={photo || "/placeholder.jpg"}
-        alt={name || "image"}
-        width={200}
-        height={200}
-        className="relative z-20 aspect-video w-full object-cover"
-      />
+    <Card className="relative mx-auto w-full max-w-sm pt-0 transition-all duration-300 ease-in-out hover:-translate-y-2 hover:scale-105 hover:shadow-xl overflow-hidden">
+      
+      {/* 🖼️ الـ Container */}
+      <div className="relative aspect-video w-full">
+        <Image
+          src={photo || "/placeholder.jpg"}
+          alt={name || "image"}
+          fill 
+          className="object-cover" 
+          sizes="(max-width: 768px) 100vw, 384px" 
+        />
+      </div>
+
       <CardHeader>
-        <CardTitle>{name}</CardTitle>
-        <CardDescription>
+        <CardTitle className="text-xl font-bold">{name}</CardTitle>
+        <CardDescription className="line-clamp-2">
           {description}
         </CardDescription>
       </CardHeader>
