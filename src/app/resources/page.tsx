@@ -15,7 +15,7 @@ export default function ExploreTabs() {
   >("marine");
 
   return (
-    <section className="py-20 px-6 bg-linear-to-b from-white to-blue-50">
+    <section className="mt-15 py-20 px-6 bg-linear-to-b from-cyan-100 to-blue-300">
 
       <div className="max-w-7xl mx-auto">
 

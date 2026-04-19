@@ -52,7 +52,7 @@ export default function FavoriteSection() {
   );
 
   return (
-    <section className="py-16 px-6 bg-linear-to-b from-blue-50 to-white min-h-screen">
+    <section className="mt-15 py-16 px-6 bg-linear-to-b from-blue-100 to-cyan-50 min-h-screen">
 
       <div className="max-w-7xl mx-auto">
 

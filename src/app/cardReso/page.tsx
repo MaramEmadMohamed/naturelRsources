@@ -36,7 +36,7 @@ export default function CardImage({ cardInfo }: Props) {
 
       <CardHeader>
         <CardTitle className="text-xl font-bold">{name}</CardTitle>
-        <CardDescription className="line-clamp-2">
+        <CardDescription className="line-clamp-3">
           {description}
         </CardDescription>
       </CardHeader>
