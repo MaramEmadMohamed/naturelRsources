@@ -141,22 +141,37 @@ export default function UnderwaterPage() {
         </div>
       </div>
 
-        <div className="text-center py-20 px-6 bg-cyan-50">
+       <div className="relative text-center py-24 px-6 overflow-hidden">
 
-        <h2 className="text-2xl font-bold text-blue-900">
-          Ready to explore more? 
-        </h2>
+  {/* background glow */}
+  <div className="absolute inset-0 bg-gradient-to-r from-cyan-700 via-blue-600 to-indigo-700" />
 
-        
+  <div className="absolute inset-0 opacity-30">
+    <div className="absolute w-[320px] h-[320px] bg-cyan-300 blur-3xl rounded-full top-10 left-10"></div>
+    <div className="absolute w-[260px] h-[260px] bg-blue-400 blur-3xl rounded-full bottom-10 right-10"></div>
+  </div>
 
-        <a
-          href="/resources"
-          className="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition"
-        >
-          Explore Resources 🚀
-        </a>
+  <div className="relative z-10">
 
-      </div>
+    <h2 className="text-4xl md:text-5xl font-extrabold text-white">
+      Want to know what the ocean provides? 🌊
+    </h2>
+
+    <p className="mt-4 text-white/80 max-w-2xl mx-auto text-lg leading-relaxed">
+      Discover natural resources hidden beneath the sea — water, minerals,
+      energy, and more that power our world.
+    </p>
+
+    <a
+      href="/resources"
+      className="inline-block mt-10 bg-white text-blue-700 px-10 py-4 rounded-full font-semibold shadow-lg hover:scale-105 hover:shadow-2xl transition-all duration-300"
+    >
+      Explore Resources ⚡
+    </a>
+
+  </div>
+
+</div>
     </section>
   );
 }

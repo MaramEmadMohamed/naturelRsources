@@ -4,113 +4,111 @@ import ResourceCard from '../cardInfo/page';
 export const environmentResourcesData = [
   {
     id: 1,
-    title: "Forests",
+    title: "Coral Reefs",
     description:
-      "Forests are large ecosystems covered with trees that support biodiversity and regulate Earth's climate.",
+      "Coral reefs are diverse underwater ecosystems held together by calcium carbonate structures secreted by corals.",
     importance:
-      "Produce oxygen, absorb carbon dioxide, and provide habitat for millions of species.",
+      "They protect coastlines from erosion and provide a home for 25% of all marine species.",
     types: [
-      "Tropical Forests",
-      "Temperate Forests",
-      "Boreal Forests"
+      "Fringing Reefs",
+      "Barrier Reefs",
+      "Atolls"
     ],
     threats:
-      "Deforestation, illegal logging, wildfires, and climate change.",
+      "Coral bleaching, rising ocean temperatures, and destructive fishing practices.",
     protection:
-      "Reforestation, sustainable logging, and conservation laws.",
-    image: "/forest.jpg",
+      "Marine protected areas, coral restoration, and reducing carbon footprints.",
+    image: "/coral.jpg",
   },
   {
     id: 2,
-    title: "Air Quality",
+    title: "Marine Biodiversity",
     description:
-      "Air quality refers to how clean or polluted the air is, which directly affects human health and ecosystems.",
+      "Marine biodiversity refers to the variety of life forms in oceans and seas, from microscopic plankton to giant whales.",
     importance:
-      "Essential for breathing, human health, and climate stability.",
+      "Maintains the functional balance of the ocean and supports the global food chain.",
     types: [
-      "Clean Air",
-      "Polluted Air",
-      "Urban Air",
-      "Industrial Air"
+      "Planktonic Organisms",
+      "Nekton (Fish & Mammals)",
+      "Benthos (Seafloor Life)"
     ],
     threats:
-      "Vehicle emissions, industrial pollution, burning fossil fuels.",
+      "Overfishing, habitat destruction, and illegal poaching of endangered species.",
     protection:
-      "Reduce emissions, use clean energy, and plant trees.",
-    image: "/air.jpg",
+      "Implementing sustainable fishing quotas and protecting migratory routes.",
+    image: "/bio.jpg",
   },
   {
     id: 3,
-    title: "Water Resources",
+    title: "Oceanic Water Quality",
     description:
-      "Water resources include rivers, lakes, groundwater, and rainwater essential for life.",
+      "The chemical and physical health of ocean water, including pH levels, salinity, and oxygen content.",
     importance:
-      "Supports drinking water, agriculture, and ecosystems.",
+      "Essential for the survival of marine organisms and the regulation of Earth's temperature.",
     types: [
       "Surface Water",
-      "Groundwater",
-      "Rainwater"
+      "Deep Ocean Water",
+      "Brackish Water"
     ],
     threats:
-      "Water pollution, overuse, and global warming.",
+      "Plastic pollution, oil spills, and chemical runoff from industries.",
     protection:
-      "Water conservation, wastewater treatment, and pollution control.",
+      "Wastewater treatment, reducing single-use plastics, and oil spill prevention.",
     image: "/water.png",
   },
   {
     id: 4,
-    title: "Climate System",
+    title: "Marine Ecosystems",
     description:
-      "The climate system includes temperature, weather patterns, and atmospheric conditions on Earth.",
+      "Systems of living organisms interacting with their watery environment, such as mangroves and seagrass beds.",
     importance:
-      "Maintains balance of ecosystems and supports life cycles.",
+      "They act as carbon sinks, absorbing massive amounts of CO2 to fight climate change.",
     types: [
-      "Tropical Climate",
-      "Dry Climate",
-      "Temperate Climate",
-      "Polar Climate"
+      "Mangrove Forests",
+      "Seagrass Meadows",
+      "Deep Sea Hydrothermal Vents"
     ],
     threats:
-      "Global warming, greenhouse gas emissions, and extreme weather changes.",
+      "Coastal development, dredging, and rising sea levels.",
     protection:
-      "Reduce carbon emissions and use renewable energy sources.",
-    image: "/climateSystem.jpg",
+      "Restoring coastal vegetation and banning harmful bottom trawling.",
+    image: "/ecosystems.jpg",
   },
   {
     id: 5,
-    title: "Soil Health",
+    title: "Marine Resources",
     description:
-      "Soil health refers to the condition of soil to support plant life and ecosystems.",
+      "Biological and mineral resources found in the ocean that are used for human benefit.",
     importance:
-      "Supports agriculture, food production, and plant growth.",
+      "Provides food security (seafood) and medicinal ingredients discovered in marine life.",
     types: [
-      "Sandy Soil",
-      "Clay Soil",
-      "Loamy Soil"
+      "Fisheries",
+      "Marine Minerals",
+      "Algae & Seaweed"
     ],
     threats:
-      "Soil erosion, pollution, and chemical overuse.",
+      "Over-exploitation, deep-sea mining, and acidification.",
     protection:
-      "Sustainable farming and organic fertilizers.",
-    image: "/soil.jpg",
+      "Regulated aquaculture and international maritime treaties.",
+    image: "/resources.jpg",
   },
   {
     id: 6,
-    title: "Biodiversity",
+    title: "Ocean Climate Impact",
     description:
-      "Biodiversity refers to the variety of living organisms in an ecosystem.",
+      "The role of the ocean in regulating the global climate through heat absorption and currents.",
     importance:
-      "Maintains ecological balance and resilience of ecosystems.",
+      "The ocean absorbs about 90% of the heat generated by global warming.",
     types: [
-      "Genetic Diversity",
-      "Species Diversity",
-      "Ecosystem Diversity"
+      "Surface Currents",
+      "Deep-Ocean Circulation",
+      "Thermal Expansion"
     ],
     threats:
-      "Habitat loss, pollution, climate change, and poaching.",
+      "Global warming, melting polar ice, and slowing ocean currents.",
     protection:
-      "Wildlife conservation, protected areas, and environmental laws.",
-    image: "/bio.jpg",
+      "Global transition to renewable energy to stabilize ocean temperatures.",
+    image: "/climate-ocean.jpg",
   },
 ];
 
@@ -122,7 +120,7 @@ export default function page() {
 
       {/* Title */}
       <h1 className="text-4xl font-bold text-center text-cyan-800 mb-12">
-         Energy Resources
+         Environment Resources
       </h1>
 
       {/* Grid */}

@@ -2,81 +2,77 @@ import React from 'react'
 import ResourceCard from '../cardInfo/page';
 
 export const energyResourcesData = [
-  {
+ {
     id: 1,
-    title: "Natural Gas",
+    title: "Offshore Natural Gas",
     description:
-      "Natural gas is a fossil fuel mainly composed of methane. It is found deep underground and extracted through drilling.",
+      "Natural gas deposits located beneath the ocean floor, often extracted via massive offshore drilling platforms.",
     types: [
-      "Conventional Gas",
-      "Shale Gas",
-      "Tight Gas",
-      "Coalbed Methane"
+      "Subsea Gas Fields",
+      "Associated Gas",
+      "Deep-water Gas"
     ],
     uses:
-      "Used for electricity generation, heating, cooking, and industrial processes.",
+      "Electricity generation and as a transition fuel for maritime shipping.",
     advantages:
-      "Cleaner than coal and oil, produces less carbon dioxide.",
+      "Abundant reserves found in many coastal regions.",
     disadvantages:
-      "Non-renewable and contributes to greenhouse gas emissions.",
+      "Risk of methane leaks and underwater noise pollution affecting marine mammals.",
     image: "/gas.jpg",
   },
   {
     id: 2,
-    title: "Petroleum (Oil)",
+    title: "Offshore Oil",
     description:
-      "Petroleum is a liquid fossil fuel formed from ancient marine organisms. It is refined into many useful products.",
+      "Petroleum extracted from the seabed. A significant portion of the world's oil production comes from marine locations.",
     types: [
-      "Crude Oil",
-      "Light Oil",
-      "Heavy Oil",
-      "Offshore Oil"
+      "Shallow Water Drilling",
+      "Deepwater Drilling",
+      "Ultra-Deepwater Drilling"
     ],
     uses:
-      "Fuel for transportation, plastics production, and chemical industries.",
+      "Fuel for ships and raw material for marine-based industries.",
     advantages:
-      "High energy output and widely used globally.",
+      "High energy density and established global infrastructure.",
     disadvantages:
-      "Causes pollution, oil spills, and contributes to climate change.",
+      "Disastrous oil spills, habitat destruction, and ocean acidification from CO2 emissions.",
     image: "/oil.jpg",
   },
   {
     id: 3,
-    title: "Coal",
+    title: "Marine Renewable Energy",
     description:
-      "Coal is a solid fossil fuel formed from plant remains over millions of years.",
+      "Clean energy harnessed directly from the movement and properties of ocean water.",
     types: [
-      "Anthracite",
-      "Bituminous",
-      "Sub-bituminous",
-      "Lignite"
+      "Tidal Energy (المد والجزر)",
+      "Wave Energy (طاقة الأمواج)",
+      "Ocean Thermal Energy (OTEC)",
+      "Offshore Wind"
     ],
     uses:
-      "Mainly used for electricity generation and steel production.",
+      "Providing sustainable electricity to coastal cities and remote islands.",
     advantages:
-      "Abundant and relatively cheap.",
+      "Zero carbon emissions and highly predictable (especially tides).",
     disadvantages:
-      "Highly polluting and releases large amounts of CO₂.",
-    image: "/coal.jpg",
+      "Can interfere with local marine migration paths and high installation costs in salt water.",
+    image: "/renewable.jpg",
   },
   {
     id: 4,
-    title: "Renewable Energy",
+    title: "Methane Hydrates",
     description:
-      "Renewable energy comes from natural sources that are constantly replenished.",
+      "A potential future energy source consisting of methane trapped in ice-like crystal structures on the ocean floor.",
     types: [
-      "Solar Energy",
-      "Wind Energy",
-      "Hydropower",
-      "Geothermal Energy"
+      "Deep Marine Sediments",
+      "Permafrost Hydrates"
     ],
     uses:
-      "Electricity generation and sustainable energy solutions.",
+      "Potential large-scale natural gas source once extraction technology matures.",
     advantages:
-      "Clean, sustainable, and environmentally friendly.",
+      "Enormous energy potential, far exceeding all known fossil fuel reserves.",
     disadvantages:
-      "Depends on weather conditions and requires high initial cost.",
-    image: "/renewable.jpg",
+      "Extremely unstable; accidental release could cause massive sudden global warming.",
+    image: "/methane-hydrates.jpg",
   },
 ];
 

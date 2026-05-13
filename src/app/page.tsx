@@ -161,22 +161,36 @@ export default function page() {
         </div>
       </div>
 
-      <div className="text-center py-20 px-6 bg-cyan-50">
+     <div className="relative text-center py-24 px-6 overflow-hidden">
 
-        <h2 className="text-2xl font-bold text-blue-900">
-          Ready to explore more? 
-        </h2>
+  {/* background glow */}
+  <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-500" />
+  <div className="absolute inset-0 opacity-30">
+    <div className="absolute w-[300px] h-[300px] bg-white blur-3xl rounded-full top-10 left-10"></div>
+    <div className="absolute w-[250px] h-[250px] bg-cyan-200 blur-3xl rounded-full bottom-10 right-10"></div>
+  </div>
 
-        
-        <a
-          href="/about"
-          className="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition"
-        >
-          Explore About Us 🚀
-        </a>
+  <div className="relative z-10">
 
-      </div>
+    <h2 className="text-4xl md:text-5xl font-extrabold text-white">
+      Ready to dive deeper? 🌊
+    </h2>
 
+    <p className="mt-4 text-white/80 max-w-2xl mx-auto text-lg leading-relaxed">
+      Discover our mission, vision, and the story behind protecting the ocean
+      and its hidden life.
+    </p>
+
+    <a
+      href="/about"
+      className="inline-block mt-10 bg-white text-blue-700 px-10 py-4 rounded-full font-semibold shadow-lg hover:scale-105 hover:shadow-2xl transition-all duration-300"
+    >
+      Learn About Us
+    </a>
+
+  </div>
+
+</div>
     </section>
   );
 }
